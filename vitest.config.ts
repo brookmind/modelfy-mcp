@@ -4,6 +4,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   // Cold starts of the Workers runtime are slow on a busy machine
   test: { testTimeout: 15_000 },
+  // As `scripts/deploy.mjs` writes it in
+  define: { __COMMIT__: JSON.stringify("0123456789abcdef") },
   plugins: [
     cloudflareTest({
       wrangler: { configPath: "./wrangler.jsonc" },

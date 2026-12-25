@@ -7,6 +7,7 @@ import { authorize, callback, pendingRequest } from "./auth/routes";
 import { createSandboxKey } from "./auth/sandbox-keys";
 import { docsRoute } from "./docs/routes";
 import type { AppEnv } from "./env";
+import { health } from "./health";
 import { mcpApiHandler } from "./mcp/handler";
 import { homePage } from "./pages/home";
 import { sandboxRoute } from "./sandbox-routes";
@@ -19,6 +20,9 @@ const defaultHandler = {
     const { pathname } = new URL(request.url);
     if (request.method === "GET" && pathname === "/") {
       return homePage(appEnv.PUBLIC_URL);
+    }
+    if (request.method === "GET" && pathname === "/health") {
+      return health();
     }
     if (request.method === "GET" && pathname === "/authorize") {
       return authorize(request, appEnv);
